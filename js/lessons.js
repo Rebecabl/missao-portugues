@@ -1,0 +1,25 @@
+'use strict';
+
+const LESSONS = {
+  n: [
+    ['O que é um numeral?', 'Um numeral pode contar, indicar uma posição, mostrar quantas vezes uma quantidade se repete ou representar parte de um todo.', 'Tenho três livros. O numeral “três” conta os livros.', 'Procure a palavra que traz a ideia de número.', 'Qual é o numeral em “Comprei cinco laranjas”?', ['cinco', 'comprei', 'laranjas']],
+    ['Cardinais', 'Os cardinais indicam quantidade. Eles respondem à pergunta “quantos?”.', 'Na caixa há oito lápis e doze canetas.', 'Imagine que você está contando objetos.', 'Qual palavra indica quantidade?', ['nove', 'nono', 'dobro']],
+    ['Ordinais', 'Os ordinais indicam posição em uma ordem, como em uma fila ou competição.', 'Na corrida, Bia chegou em segundo lugar.', 'Pergunte “em que posição?”.', 'Qual palavra indica uma posição?', ['terceira', 'três', 'triplo']],
+    ['Multiplicativos', 'Os multiplicativos indicam que uma quantidade foi multiplicada. Dobro significa duas vezes e triplo significa três vezes.', 'Leo tem quatro gibis. Nina tem o dobro, ou seja, oito.', 'Troque “dobro” por “duas vezes o valor”.', 'Quanto é o triplo de dois?', ['seis', 'quatro', 'três']],
+    ['Fracionários', 'Os fracionários indicam uma parte de um todo dividido em partes iguais.', 'Ao dividir uma pizza em quatro fatias iguais, cada fatia é um quarto.', 'Em “dois quintos”, separe cinco partes iguais e pegue duas.', 'Em “Comi meia pera”, qual é o tipo de numeral?', ['Fracionário', 'Ordinal', 'Cardinal']]
+  ],
+  v: [
+    ['O verbo na frase', 'Um verbo pode indicar uma ação, um estado ou um fenômeno da natureza.', 'Lia corre. Lia está feliz. Choveu ontem.', 'Procure o que acontece ou o que indica como alguém ou algo está.', 'Qual verbo indica um estado?', ['está', 'corre', 'choveu']],
+    ['O infinitivo', 'O infinitivo é a forma do verbo que você encontra no dicionário. Ele costuma terminar em AR, ER ou IR.', 'Pulamos vem de pular. Bebi vem de beber. Dormiu vem de dormir.', 'Experimente completar “Eu quero ___”.', 'Qual é o infinitivo de “partiu”?', ['partir', 'partimos', 'partirá']],
+    ['Passado, presente e futuro', 'O passado mostra o que já aconteceu. O presente mostra o que acontece agora ou costuma acontecer. O futuro mostra o que ainda vai acontecer.', 'Ontem pintei. Hoje pinto. Amanhã pintarei.', 'Procure pistas como ontem, agora e amanhã.', 'Em “Lia viajará amanhã”, qual é o tempo do verbo?', ['Futuro', 'Passado', 'Presente']],
+    ['Quem faz a ação?', 'A forma do verbo pode mudar com o pronome. Isso se chama conjugação.', 'Eu estudo, tu estudas, ela estuda, nós estudamos, eles estudam.', 'Leia o pronome e o verbo juntos em voz alta.', 'Qual forma completa “Nós ___ cedo hoje” no presente?', ['chegamos', 'chego', 'chegam']],
+    ['Viaje no tempo', 'Para mudar o tempo de uma frase, ajuste o verbo e as palavras de tempo. Mantenha quem pratica a ação.', 'Ontem a turma leu. Hoje a turma lê. Amanhã a turma lerá.', 'Mude primeiro a palavra de tempo e depois escolha o verbo.', 'Como fica “Eu jogo hoje” no futuro?', ['Eu jogarei amanhã.', 'Eu joguei ontem.', 'Nós jogaremos amanhã.']]
+  ],
+  i: [
+    ['Palavras que reagem', 'Uma interjeição expressa uma reação, dá um cumprimento ou faz um pedido. Várias palavras juntas também podem cumprir esse papel.', '“Oba!” é uma interjeição. “Que pena!” é uma expressão interjetiva.', 'Leia a fala imaginando a voz da personagem.', 'Qual expressão mostra alegria?', ['Oba!', 'Shh!', 'Que pena!']],
+    ['Alegria, tristeza e surpresa', 'Oba pode comemorar, Que pena pode mostrar tristeza e Ué pode mostrar surpresa.', '“Ué! Trouxeram duas caixas. Eu esperava só uma!”', 'Veja o que aconteceu antes ou depois da fala.', 'Qual reação “Ué!” indica no exemplo?', ['Surpresa', 'Saudação', 'Dor']],
+    ['Medo, dor, alívio e admiração', 'Socorro pode indicar medo ou pedido de ajuda. Ai pode indicar dor, Ufa pode indicar alívio e Uau pode indicar admiração.', '“Ufa! Achei a mochila!” e “Uau! Que escultura bonita!”', 'Imagine o rosto de quem fala.', 'Que palavra combina com encontrar um objeto perdido depois de muita procura?', ['Ufa!', 'Ai!', 'Olá!']],
+    ['Saudação e silêncio', 'Olá e Oi são formas de cumprimentar. Shh pode pedir silêncio. Psiu também pode chamar a atenção.', '“Olá, turma!” e “Psiu! O bebê dormiu. Falem baixinho.”', 'Leia o que vem depois para saber o que a pessoa quer.', 'O que “Psiu!” indica no exemplo do bebê?', ['Pedido de silêncio', 'Saudação', 'Alegria']],
+    ['Pontuação e contexto', 'O ponto de exclamação dá destaque à reação. O sentido da interjeição depende do que acontece na fala.', '“Nossa! Que lindo!” expressa admiração. “Nossa! Eu achei que fosse amanhã!” expressa surpresa.', 'Complete mentalmente “A pessoa disse isso porque…”.', 'Qual sinal destaca a reação em “Nossa!”?', ['Ponto de exclamação', 'Ponto de interrogação', 'Ponto final']]
+  ]
+};
