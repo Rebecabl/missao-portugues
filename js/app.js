@@ -176,7 +176,7 @@ function route() {
 
 function home() {
   const pendingCount = pending().size;
-  return '<section class="hero"><div><p class="kicker">4º ano · Língua Portuguesa</p><h1>Missão Português</h1><p>Oi, eu sou a Lumi! Escolha sua próxima missão.</p></div><img src="./assets/lumi.svg" alt="Lumi, um livro sorridente com uma estrela" width="192" height="192"></section>'
+  return '<section class="hero"><div><p class="kicker">Língua Portuguesa</p><h1>Missão Português</h1><p>Oi, eu sou a Lumi! Escolha sua próxima missão.</p></div><img src="./assets/lumi.svg" alt="Lumi, um livro sorridente com uma estrela" width="192" height="192"></section>'
     + (data.round && !data.round.done ? '<div class="card row between"><strong>Rodada em andamento</strong>' + link('Continuar', 'rodada', 'primary') + '</div>' : '')
     + '<h2 class="heading">Trilha de aprendizagem</h2><div class="grid">'
     + topics.map(moduleTile).join('') + '</div>'
