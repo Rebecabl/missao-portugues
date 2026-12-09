@@ -1,6 +1,6 @@
 'use strict';
 
-const TOPICS = { n: 'Numerais', v: 'Verbos', i: 'Interjeições' };
+const TOPICS = { n: 'Numerais', v: 'Verbos', i: 'Interjeições', s: 'Sujeito e Predicado' };
 const LEVELS = ['Fácil', 'Intermediário', 'Desafiador'];
 const QUESTIONS = [];
 function question(topic, level, sub, type, prompt, answer, choices, explanation, tip) {
@@ -148,5 +148,127 @@ for (const [prompt, answer, options, explanation] of [
   ['O bebê dormiu. Qual fala da avó pede que os irmãos fiquem quietos?', 'Shh!', 'Shh!|Viva!|Que pena!', '“Shh!” pede silêncio para deixar o bebê dormir.'],
   ['— Oba! Vamos fazer piquenique!\nComo a personagem provavelmente se sente?', 'Animada', 'Animada|Com dor|Triste', '“Oba!” mostra que ela recebeu o convite com alegria.']
 ]) question('i', 2, 'Diálogos e situações', options.startsWith('Verdadeiro') ? 'bool' : 'choice', prompt, answer, options.split('|'), explanation, 'Imagine a situação antes de escolher. A mesma interjeição pode mudar de sentido em outra conversa.');
+
+const sentenceBank = [
+  ['A menina brincou no parque.', 'A menina', 'brincou no parque', 'brincou'],
+  ['O gato dormiu no sofá.', 'O gato', 'dormiu no sofá', 'dormiu'],
+  ['Os alunos leram um livro.', 'Os alunos', 'leram um livro', 'leram'],
+  ['A professora explicou a lição.', 'A professora', 'explicou a lição', 'explicou'],
+  ['Meu amigo trouxe o lanche.', 'Meu amigo', 'trouxe o lanche', 'trouxe'],
+  ['O ônibus chegou cedo hoje.', 'O ônibus', 'chegou cedo hoje', 'chegou'],
+  ['A chuva molhou o jardim.', 'A chuva', 'molhou o jardim', 'molhou'],
+  ['Os pássaros cantam pela manhã.', 'Os pássaros', 'cantam pela manhã', 'cantam'],
+  ['O cachorro latiu no portão.', 'O cachorro', 'latiu no portão', 'latiu'],
+  ['Minha irmã desenhou uma estrela.', 'Minha irmã', 'desenhou uma estrela', 'desenhou']
+];
+for (const [index, [sentence, subject, predicate, verb]] of sentenceBank.entries()) {
+  const tokens = sentence.slice(0, -1).split(' ');
+  question('s', 0, 'Identificação do sujeito', 'tapwords', sentence + '\nToque nas palavras que formam o sujeito.', subject, tokens,
+    '“' + subject + '” é o sujeito porque indica de quem ou do que se fala antes do verbo “' + verb + '”.',
+    'Encontre o verbo e pergunte: quem ou o quê pratica essa ação?');
+  question('s', 0, 'Identificação do predicado', 'tapwords', sentence + '\nToque nas palavras que formam o predicado.', predicate, tokens,
+    '“' + predicate + '” é o predicado porque mostra o que se declara sobre “' + subject + '”.',
+    'O predicado inclui o verbo e tudo o que se diz sobre o sujeito.');
+  if (index < 5) {
+    question('s', 0, 'Verbo na oração', 'words', sentence + '\nToque no verbo da oração.', verb, [...new Set(tokens)],
+      '“' + verb + '” é o verbo que organiza essa oração.',
+      'Procure a palavra que indica a ação ou o acontecimento da frase.');
+  }
+}
+
+for (const [prompt, answer, options, explanation, tip] of [
+  ['Em “A bicicleta quebrou na rua.”, qual é o sujeito?', 'A bicicleta', 'A bicicleta|quebrou na rua|na rua', 'Perguntamos “o que quebrou?” e a resposta é “A bicicleta”.', 'Pergunte “o quê?” antes do verbo.'],
+  ['Em “Sofia escreveu um bilhete.”, qual é o predicado?', 'escreveu um bilhete', 'Sofia|escreveu um bilhete|um bilhete', '“escreveu um bilhete” é o que se declara sobre Sofia.', 'O predicado começa no verbo e vai até o final dessa declaração.'],
+  ['Em “O vento balançou as árvores.”, qual é o sujeito?', 'O vento', 'O vento|balançou as árvores|as árvores', '“O vento” é o elemento que pratica a ação de balançar.', 'Pergunte: quem ou o quê balançou as árvores?'],
+  ['Toda oração precisa ter pelo menos um verbo.', 'Verdadeiro', 'Verdadeiro|Falso', 'É a presença do verbo que transforma uma frase em oração.', 'Lembre-se da Aula 1: o verbo é o centro da oração.'],
+  ['O sujeito é sempre formado por uma única palavra.', 'Falso', 'Verdadeiro|Falso', 'O sujeito pode ter uma palavra (como “Pedro”) ou várias (como “A menina”).', 'Pense em “O cachorro pequeno latiu”. Quantas palavras formam o sujeito?']
+]) {
+  question('s', 0, 'Conceitos iniciais', options.startsWith('Verdadeiro') ? 'bool' : 'choice', prompt, answer, options.split('|'), explanation, tip);
+}
+
+for (const [sentence, splitAnswer, wrong1, wrong2] of [
+  ['O menino correu na quadra.', 'O menino / correu na quadra.', 'O menino correu / na quadra.', 'O / menino correu na quadra.'],
+  ['A turma visitou o museu.', 'A turma / visitou o museu.', 'A turma visitou / o museu.', 'A / turma visitou o museu.'],
+  ['As flores abriram no vaso.', 'As flores / abriram no vaso.', 'As flores abriram / no vaso.', 'As / flores abriram no vaso.'],
+  ['Meu tio preparou o almoço.', 'Meu tio / preparou o almoço.', 'Meu tio preparou / o almoço.', 'Meu / tio preparou o almoço.'],
+  ['A biblioteca ficou silenciosa.', 'A biblioteca / ficou silenciosa.', 'A biblioteca ficou / silenciosa.', 'A / biblioteca ficou silenciosa.'],
+  ['Os colegas organizaram a feira.', 'Os colegas / organizaram a feira.', 'Os colegas organizaram / a feira.', 'Os / colegas organizaram a feira.']
+]) {
+  question('s', 1, 'Separar sujeito e predicado', 'choice', sentence + '\nQual opção separa corretamente sujeito e predicado?', splitAnswer, [splitAnswer, wrong1, wrong2],
+    'O corte fica entre o sujeito e o verbo que inicia o predicado: ' + splitAnswer,
+    'Ache o verbo primeiro. O predicado começa nele.');
+}
+
+for (const [sentence, kind, nucleus, explanation] of [
+  ['O cachorro latiu.', 'Sujeito simples', 'cachorro', 'Há apenas um núcleo no sujeito (“cachorro”).'],
+  ['Pedro e Ana estudaram.', 'Sujeito composto', 'Pedro e Ana', 'Há dois núcleos ligados no sujeito (“Pedro” e “Ana”).'],
+  ['A borboleta pousou na flor.', 'Sujeito simples', 'borboleta', 'O sujeito tem apenas um núcleo: “borboleta”.'],
+  ['O lápis e a borracha caíram.', 'Sujeito composto', 'lápis e borracha', 'Há dois núcleos no sujeito: “lápis” e “borracha”.'],
+  ['Minha avó fez bolo de milho.', 'Sujeito simples', 'avó', 'O sujeito “Minha avó” tem apenas um núcleo: “avó”.'],
+  ['Lucas, Bia e Rui viajaram juntos.', 'Sujeito composto', 'Lucas, Bia e Rui', 'São três núcleos ligados no mesmo sujeito.'],
+  ['O sol e a lua iluminam o céu.', 'Sujeito composto', 'sol e lua', 'Há dois núcleos no sujeito: “sol” e “lua”.'],
+  ['Os estudantes pintaram o mural.', 'Sujeito simples', 'estudantes', 'Mesmo no plural, “Os estudantes” tem apenas um núcleo: “estudantes”.']
+]) {
+  question('s', 1, 'Sujeito simples e composto', 'choice', sentence + '\nComo se classifica o sujeito dessa oração?', kind, ['Sujeito simples', 'Sujeito composto'],
+    explanation, 'Conte quantos núcleos principais formam o sujeito.');
+}
+
+for (const [prompt, answer, options, explanation] of [
+  ['___ brincaram no recreio.', 'As crianças', 'As crianças|Correu rápido|Muito alegre', '“As crianças” funciona como sujeito e concorda com “brincaram”.'],
+  ['O pintor ___.', 'coloriu a tela', 'coloriu a tela|os pincéis novos|a escola inteira', '“coloriu a tela” traz o verbo e completa a frase com um predicado.'],
+  ['___ apagaram as luzes da sala.', 'Os monitores', 'Os monitores|Acendeu cedo|Na parede azul', '“Os monitores” é um sujeito no plural que concorda com “apagaram”.'],
+  ['A cantora ___.', 'ensaia toda tarde', 'ensaia toda tarde|o microfone dourado|duas músicas', 'Um predicado precisa de verbo; “ensaia toda tarde” declara o que ela faz.']
+]) {
+  question('s', 1, 'Completar orações', 'blank', prompt, answer, options.split('|'), explanation, 'Verifique se falta quem faz a ação (sujeito) ou o que se declara com o verbo (predicado).');
+}
+
+for (const [prompt, pairs, explanation] of [
+  ['Relacione cada sujeito ao predicado que combina com ele.', [['O padeiro', 'assou os pães.'], ['As nuvens', 'cobriram o céu.'], ['Nós', 'fizemos a tarefa.']], 'Observe a concordância e o sentido entre sujeito e predicado.'],
+  ['Relacione cada sujeito ao predicado adequado.', [['A chuva', 'molhou a calçada.'], ['Os atletas', 'treinaram na pista.'], ['Eu', 'guardei o caderno.']], 'O verbo do predicado concorda com o sujeito.']
+]) {
+  question('s', 1, 'Relacionar sujeito e predicado', 'match', prompt, pairs, pairs.map(p => p[1]), explanation, 'Leia cada sujeito e procure o verbo que concorda com ele.');
+}
+
+for (const [sentence, subject, predicate, explanation] of [
+  ['Chegou a encomenda.', 'a encomenda', 'Chegou', 'Mesmo no fim da frase, “a encomenda” é o sujeito (quem chegou?).'],
+  ['Nasceu uma flor no canteiro.', 'uma flor', 'Nasceu no canteiro', 'Perguntando “o que nasceu?”, encontramos o sujeito “uma flor”.'],
+  ['Passaram os carros antigos.', 'os carros antigos', 'Passaram', '“os carros antigos” é o sujeito que aparece depois do verbo “Passaram”.'],
+  ['Caiu a folha seca.', 'a folha seca', 'Caiu', '“a folha seca” é de quem se fala; o sujeito está após o verbo.'],
+  ['Apareceu um arco-íris no céu.', 'um arco-íris', 'Apareceu no céu', 'O sujeito “um arco-íris” veio depois do verbo “Apareceu”.']
+]) {
+  const tokens = sentence.slice(0, -1).split(' ');
+  question('s', 2, 'Sujeito em diferentes posições', 'tapwords', sentence + '\nToque nas palavras que formam o sujeito.', subject, tokens,
+    explanation, 'Não olhe só para o início da frase. Pergunte “quem?” ou “o quê?” ao verbo.');
+  question('s', 2, 'Sujeito em diferentes posições', 'choice', sentence + '\nQual é o sujeito dessa oração?', subject, [subject, predicate, tokens[0]],
+    explanation, 'Ache o verbo e descubra de quem ou do que ele fala.');
+}
+
+for (const [prompt, words, explanation] of [
+  ['Organize as palavras para formar uma oração com sujeito e predicado.', ['A', 'turma', 'plantou', 'mudas.'], '“A turma” é o sujeito e “plantou mudas.” é o predicado.'],
+  ['Organize as palavras começando pelo sujeito composto.', ['Nina', 'e', 'Leo', 'montaram', 'o', 'quebra-cabeça.'], '“Nina e Leo” formam o sujeito composto antes do predicado.'],
+  ['Organize as palavras para construir a oração.', ['O', 'trem', 'atravessou', 'a', 'ponte.'], '“O trem” é o sujeito e “atravessou a ponte.” é o predicado.'],
+  ['Organize as palavras começando pelo sujeito.', ['Os', 'gatos', 'bebem', 'leite', 'morno.'], '“Os gatos” é o sujeito e “bebem leite morno.” é o predicado.']
+]) {
+  question('s', 2, 'Construir orações', 'order', prompt, words, words, explanation, 'Coloque quem pratica a ação primeiro e depois o verbo com o restante da frase.');
+}
+
+for (const [prompt, answer, options, explanation, tip] of [
+  ['Na frase “Os livros novos estão na estante.”, o sujeito é composto porque “livros” está no plural.', 'Falso', 'Verdadeiro|Falso', 'O plural não torna o sujeito composto. Como há só um núcleo (“livros”), o sujeito é simples.', 'Sujeito composto precisa de dois ou mais núcleos, não apenas uma palavra no plural.'],
+  ['Em “Caio e Marina venceram o jogo.”, o sujeito é simples.', 'Falso', 'Verdadeiro|Falso', 'Está incorreto: há dois núcleos (“Caio” e “Marina”), então o sujeito é composto.', 'Conte os núcleos do sujeito antes do verbo.'],
+  ['Um colega disse que em “Choveu muito ontem.” o sujeito é “muito”. Essa classificação está correta?', 'Não, pois “muito” apenas intensifica a ação', 'Sim, porque vem depois do verbo|Não, pois “muito” apenas intensifica a ação|Sim, porque é a última palavra', '“muito” indica intensidade, não é sujeito. O verbo “choveu” indica um fenômeno da natureza.', 'Nem toda palavra depois do verbo é sujeito.'],
+  ['Em “Na praça, as crianças soltavam pipas.”, qual é o sujeito?', 'as crianças', 'Na praça|as crianças|soltavam pipas', 'Quem soltava pipas? “as crianças”. “Na praça” apenas indica o lugar.', 'Pergunte “quem soltava pipas?” para não confundir o lugar com o sujeito.'],
+  ['Qual frase tem sujeito composto?', 'O caderno e a caneta sumiram.', 'Os cadernos azuis sumiram.|O caderno e a caneta sumiram.|O caderno novo sumiu.', '“O caderno e a caneta” possui dois núcleos (“caderno” e “caneta”).', 'Procure a frase com dois núcleos no sujeito.'],
+  ['Em “Correm pela trilha os dois atletas.”, qual é o predicado?', 'Correm pela trilha', 'os dois atletas|Correm pela trilha|pela trilha', 'O sujeito é “os dois atletas”; tudo o que se declara sobre eles é “Correm pela trilha”.', 'Ache o sujeito primeiro e veja o que sobra com o verbo.']
+]) {
+  question('s', 2, 'Análise e correção', options.startsWith('Verdadeiro') ? 'bool' : 'choice', prompt, answer, options.split('|'), explanation, tip);
+}
+
+question('s', 2, 'Classificação de sujeitos', 'match', 'Relacione cada oração ao tipo de sujeito.', [
+  ['A pipa voou alto.', 'Sujeito simples'],
+  ['Sol e vento secaram a roupa.', 'Sujeito composto'],
+  ['Os dois irmãos riram juntos.', 'Sujeito simples (no plural)']
+], ['Sujeito simples', 'Sujeito composto', 'Sujeito simples (no plural)'],
+'Um único núcleo no plural continua sendo sujeito simples; dois núcleos formam sujeito composto.',
+'Observe quantos núcleos existem em cada sujeito.');
 question('i', 2, 'Associação', 'match', 'Ligue cada fala à reação que ela indica.', [['Ai! Pisei num espinho.', 'Dor'], ['Ufa! Consegui recuperar a foto.', 'Alívio'], ['Oba! Amanhã tem festa.', 'Alegria']], ['Dor', 'Alívio', 'Alegria'], 'O espinho dói, a recuperação traz alívio e a festa anima a personagem.', 'Use a segunda parte de cada fala para entender a reação.');
 question('i', 2, 'Construção de falas', 'order', 'Organize as palavras. Comece pela interjeição que comemora a vitória.', ['Viva!', 'Nossa', 'equipe', 'venceu.'], ['Viva!', 'Nossa', 'equipe', 'venceu.'], '“Viva!” expressa a alegria de vencer.', 'A primeira parte pode ser lida sozinha como uma comemoração.');
