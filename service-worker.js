@@ -1,15 +1,26 @@
 'use strict';
-const CACHE = 'missao-portugues-v2';
-const FILES = ['./', './index.html', './css/style.css', './js/app.js',
-  './js/questions.js', './js/lessons.js', './assets/lumi.svg',
-  './assets/icon-192.png', './assets/icon-512.png', './manifest.json'];
+const CACHE = 'missao-portugues-v3';
+const FILES = [
+  './',
+  './index.html',
+  './css/style.css?v=3',
+  './js/app.js?v=3',
+  './js/questions.js?v=3',
+  './js/lessons.js?v=3',
+  './assets/lumi.svg',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './manifest.json'
+];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys
-    .filter(key => key.startsWith('missao-portugues-') && key !== CACHE)
-    .map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key.startsWith('missao-portugues-') && key !== CACHE).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.registration.scope)) return;
@@ -17,5 +28,16 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(event.request).catch(() => caches.match('./index.html')));
     return;
   }
-  event.respondWith(caches.match(event.request).then(response => response || fetch(event.request)));
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      const network = fetch(event.request).then(res => {
+        if (res && res.ok) {
+          const clone = res.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, clone));
+        }
+        return res;
+      });
+      return cached || network;
+    })
+  );
 });
